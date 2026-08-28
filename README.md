@@ -1,4 +1,4 @@
-# ISE LaTeX Template
+# ISE LaTeX Template (ISE论文latex模版)
 
 An original, reusable LaTeX class for ISE research papers and technical
 reports. The first-page layout combines a compact title/abstract information
