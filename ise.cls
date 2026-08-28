@@ -254,7 +254,8 @@
     \fi
     \vspace{2.8mm}
     \justifying
-    {\small\color{ISEInk}\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\ise@abstract\par}
+    \setlength{\parindent}{0pt}
+    {\small\color{ISEInk}\setlength{\parskip}{0pt}\ise@abstract\par}
     \ifise@abstractlogo
       \vspace{1.2mm}
       \noindent
