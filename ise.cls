@@ -29,6 +29,7 @@
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[english]{babel}
 \RequirePackage{microtype}
+\RequirePackage{ragged2e}
 \RequirePackage{etoolbox}
 \RequirePackage{geometry}
 \geometry{
@@ -252,8 +253,8 @@
        \centering}
     \fi
     \vspace{2.8mm}
-    \raggedright
-    {\small\color{ISEInk}\setlength{\parskip}{0pt}\ise@abstract\par}
+    \justifying
+    {\small\color{ISEInk}\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\ise@abstract\par}
     \ifise@abstractlogo
       \vspace{1.2mm}
       \noindent
