@@ -1,0 +1,123 @@
+\documentclass[final]{ise}
+
+\title{\textcolor{ISEBlue}{ISE} in the Loop: A Reusable Template for Intelligent Systems Research}
+\shorttitle{The ISE Research Template}
+
+% This is the same author-block syntax used by the NeurIPS template.
+\author{%
+  Alice Zhang \quad Bo Chen \quad Charlie Wong \\
+  Intelligent Systems Engineering, ISE Research \\
+  Department of Computer Science, Example University
+}
+
+\keywords{research template, technical report, reproducibility, ISE}
+\date{August 28, 2026}
+\project{ISE Paper Template}
+\website{\url{https://example.org/ise-template}}
+
+\begin{document}
+\maketitle
+
+% The standard NeurIPS placement, after \maketitle, is supported directly.
+\begin{abstract}
+This document demonstrates the first reusable version of the ISE research
+template. The title, author information, abstract, and research metadata are
+collected in a compact information card inspired by modern industrial research
+reports. An ISE identity mark anchors the upper-left corner, while the body
+retains the restrained typography and predictable structure expected of a
+technical paper. The class provides review anonymity, final and two-column
+modes, consistent headings and captions, reusable callout boxes, and a compact
+front-matter interface suitable for future ISE publications.
+\end{abstract}
+
+\section{Introduction}
+
+Research templates do more than set margins. A useful template gives authors a
+stable interface for front matter, establishes a recognizable visual system,
+and removes avoidable formatting decisions from the writing process. It should
+also compile predictably in local, CI, Overleaf, and archival environments.
+
+The ISE class deliberately separates identity from content. Authors provide
+semantic information---title, affiliations, abstract, links, and report
+metadata---while the class determines how those elements are rendered. This
+makes future visual revisions possible without rewriting every paper.
+
+\begin{isehighlight}[Design principle]
+The first page should be distinctive enough to identify an ISE report at a
+glance, but restrained enough that figures, equations, and scientific claims
+remain the visual priority.
+\end{isehighlight}
+
+\section{Template Components}
+
+The first release focuses on a small set of durable components:
+
+\begin{itemize}
+  \item structured authors and affiliations;
+  \item review, final, one-column, and two-column document modes;
+  \item consistent headings, captions, hyperlinks, and citations;
+  \item reusable result and note boxes; and
+  \item a source SVG identity mark with a PDF asset for portable compilation.
+\end{itemize}
+
+\subsection{Mathematical content}
+
+The class loads a coordinated text and mathematics stack. For example, a
+regularized empirical objective can be written as
+\begin{equation}
+  \hat{\theta}
+  = \arg\min_{\theta}
+    \frac{1}{n}\sum_{i=1}^{n}\ell\!\left(f_{\theta}(x_i),y_i\right)
+    + \lambda\lVert\theta\rVert_2^2.
+  \label{eq:objective}
+\end{equation}
+References such as \cref{eq:objective} inherit the ISE link color and naming
+conventions.
+
+\subsection{Tables and quantitative results}
+
+\Cref{tab:comparison} illustrates the default table typography. Templates
+should define spacing and caption behavior while leaving authors free to choose
+the most appropriate data presentation.
+
+\begin{table}[ht]
+  \centering
+  \caption{Illustrative comparison of supported document modes.}
+  \label{tab:comparison}
+  \begin{tabular}{lccc}
+    \toprule
+    Mode & Author identity & Line numbers & Intended use \\
+    \midrule
+    Review & Hidden & Enabled later & Internal or peer review \\
+    Final & Visible & No & Published report \\
+    Two-column & Configurable & No & Compact paper \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Reproducible Use}
+
+The template should be compiled with \texttt{latexmk}, which resolves repeated
+LaTeX and bibliography passes automatically. Bibliographic conventions can be
+shared across projects while individual papers maintain their own
+\texttt{.bib} database. This demo cites the classic Transformer architecture
+\cite{vaswani2017attention} as an example.
+
+\begin{isenote}[Recommended author workflow]
+Keep the class, logo assets, and build configuration unchanged in each paper.
+Place paper-specific sections, figures, and bibliography files in separate
+directories. Improvements to the class can then be merged without entangling
+them with manuscript content.
+\end{isenote}
+
+\section{Conclusion}
+
+This first version establishes the visual and technical foundation of the ISE
+template. Future iterations can add Chinese-language typesetting, a dedicated
+cover mode, richer PDF metadata, and automated visual regression tests after
+the core first-page design has been approved.
+
+\bibliographystyle{plainnat}
+\bibliography{demo}
+
+\end{document}
